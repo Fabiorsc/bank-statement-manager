@@ -13,9 +13,11 @@ from ui.ui_account_manager import UI_account_manager
 from ui.ui_account_layout import UI_account_layout
 from ui.ui_table_selector import UI_table_selector
 from ui.ui_account_detail import UI_account_detail
-
+from ui.form_sobre import abrir_sobre
 
 class UI_main(QMainWindow):
+    def abrir_sobre(self): abrir_sobre(self, "Bank Statement Manager", "Gerenciador de Extratos Bancários")
+
     def __init__(self):
         super().__init__()
 
@@ -30,14 +32,24 @@ class UI_main(QMainWindow):
 
 # ---------- MENU ----------
         menubar = self.menuBar()
-
+# Menu Contas:
         menu_conta = menubar.addMenu("Conta")
         acao_inserir = menu_conta.addAction("Inserir Conta")
         acao_inserir.triggered.connect(self.inserir_conta)
+# Menu Ajuda:
+        menu_ajuda = menubar.addMenu("Ajuda")
 
-        menu_debug = menubar.addMenu("Tabelas")
-        acao_tabelas = menu_debug.addAction("Tabelas")
+        acao_tabelas = menu_ajuda.addAction("Tabelas")
         acao_tabelas.triggered.connect(self.abrir_tabelas)
+
+        acao_sobre = menu_ajuda.addAction("Sobre")
+        acao_sobre.triggered.connect(self.abrir_sobre)
+
+
+
+        # menu_debug = menubar.addMenu("Tabelas")
+        # acao_tabelas = menu_debug.addAction("Tabelas")
+        # acao_tabelas.triggered.connect(self.abrir_tabelas)
 
 # ---------- CONTAINER DAS CONTAS ----------
         self.container = QWidget()
@@ -120,3 +132,5 @@ class UI_main(QMainWindow):
         cls._janela.resize(800, 400)
         cls._janela.show()
         return cls._janela
+
+
